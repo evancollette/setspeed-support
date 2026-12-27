@@ -9,6 +9,7 @@ if (waitlistForm?.dataset.waitlistOpen === "true") {
   const errors = waitlistForm.querySelector('[data-element="errors"]');
   const status = document.getElementById("waitlist-status");
   const fallback = document.getElementById("waitlist-fallback");
+  let kitReady = false;
   let pending = false;
   let accepted = false;
   let timer;
@@ -24,6 +25,11 @@ if (waitlistForm?.dataset.waitlistOpen === "true") {
     fields.removeAttribute("aria-busy");
     button.removeAttribute("aria-disabled");
     buttonLabel.textContent = "Join the waitlist";
+  }
+
+  function unavailable() {
+    fallback.hidden = false;
+    announce("error", "Try the alternate signup form.");
   }
 
   function reject(event) {
@@ -56,7 +62,7 @@ if (waitlistForm?.dataset.waitlistOpen === "true") {
     if (!pending && !accepted && status.dataset.state === "error") announce("ready", "");
   });
   waitlistForm.addEventListener("submit", (event) => {
-    if (fields.disabled || pending || accepted) {
+    if (!kitReady || pending || accepted) {
       reject(event);
       return;
     }
@@ -76,15 +82,14 @@ if (waitlistForm?.dataset.waitlistOpen === "true") {
       // The request may still have reached Kit. Keep this page from sending it twice.
       buttonLabel.textContent = "Check your inbox";
       fields.removeAttribute("aria-busy");
-      announce("error", "We couldn’t confirm your signup. Check your inbox before trying the form on Kit.");
+      fallback.hidden = false;
+      announce("error", "Check your inbox before trying the alternate form.");
     }, 15000);
   }, true);
 
   const kitScript = document.createElement("script");
   kitScript.src = "https://f.convertkit.com/ckjs/ck.5.js";
-  const loadTimer = setTimeout(() => {
-    if (fields.disabled) announce("error", "The signup service couldn’t load. You can open the form on Kit instead.");
-  }, 10000);
+  const loadTimer = setTimeout(unavailable, 5000);
   kitScript.addEventListener("load", () => {
     clearTimeout(loadTimer);
     // Kit registers first. If its script didn't attach, stop the native POST and offer the hosted form.
@@ -92,17 +97,16 @@ if (waitlistForm?.dataset.waitlistOpen === "true") {
       if (event.defaultPrevented) return;
       event.preventDefault();
       finish();
-      announce("error", "The signup service couldn’t load. You can open the form on Kit instead.");
+      unavailable();
     });
-    fields.disabled = false;
-    fields.hidden = false;
-    fallback.textContent = "Use the Kit form";
-    waitlistForm.dataset.formReady = "";
+    kitReady = true;
+    button.disabled = false;
+    fallback.hidden = true;
     announce("ready", "");
   });
   kitScript.addEventListener("error", () => {
     clearTimeout(loadTimer);
-    announce("error", "The signup service couldn’t load. You can open the form on Kit instead.");
+    unavailable();
   });
   document.head.append(kitScript);
 }

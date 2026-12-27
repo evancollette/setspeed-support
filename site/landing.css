@@ -132,36 +132,22 @@ a { color: inherit; text-underline-offset: .22em; }
 .waitlist input { min-width: 0; width: 100%; border: 1px solid var(--outline); background: var(--surface); color: var(--ink); }
 .waitlist input::placeholder { color: var(--quiet); opacity: 1; }
 .waitlist button { border: 1px solid transparent; background: var(--brand-gold); color: var(--on-gold); font-weight: 700; }
-.waitlist fieldset:disabled :is(input, button) { opacity: 1; cursor: not-allowed; -webkit-text-fill-color: currentColor; }
-.waitlist fieldset:disabled button { color: var(--quiet); border-color: var(--edge); background: var(--group); }
+.waitlist button:disabled { opacity: .72; cursor: not-allowed; -webkit-text-fill-color: currentColor; }
 .waitlist button[aria-disabled="true"] { cursor: wait; }
-.waitlist-consent, .waitlist-status { color: var(--quiet); font-size: .875rem; }
-.waitlist-consent, .waitlist-status:not(:empty) { margin-block-start: .55rem; }
+.waitlist-status { color: var(--quiet); font-size: .875rem; }
+.waitlist-status:not(:empty) { margin-block-start: .55rem; }
 .waitlist-status[data-state="accepted"] { color: var(--blue-ink); font-weight: 650; }
 .waitlist-status[data-state="error"] { color: var(--error-ink); font-weight: 650; }
-.waitlist form:not([data-form-ready]) .waitlist-consent,
-.waitlist [data-waitlist-open="false"] :is(#waitlist-fallback, [data-element="powered-by"]) { display: none; }
-.waitlist-branding { display: flex; flex-wrap: wrap; gap: 0 1rem; }
-.waitlist-branding a {
+.waitlist [data-waitlist-open="false"] { display: none; }
+.waitlist-alternate {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   color: var(--quiet);
   font-size: .83rem;
 }
-.waitlist-branding a[hidden] { display: none; }
-.waitlist [data-waitlist-open="true"]:not([data-form-ready]) #waitlist-fallback {
-  min-height: 48px;
-  padding: .6rem 1.05rem;
-  border-radius: var(--radius-pill);
-  background: var(--brand-gold);
-  color: var(--on-gold);
-  font-size: .94rem;
-  font-weight: 720;
-  text-decoration: none;
-}
-.waitlist button:not(:disabled):hover,
-.waitlist [data-waitlist-open="true"]:not([data-form-ready]) #waitlist-fallback:hover { background: #ffc34a; }
+.waitlist-alternate[hidden] { display: none; }
+.waitlist button:not(:disabled):hover { background: #ffc34a; }
 /* The app-styled status announces Kit results without exposing raw subscriber errors. */
 .waitlist .formkit-alert, .waitlist .formkit-spinner { display: none; }
 
@@ -217,6 +203,40 @@ a { color: inherit; text-underline-offset: .22em; }
 .footer-inner { flex-wrap: wrap; border-block-start: 1px solid var(--divider); padding-block-start: 1rem; }
 .footer nav { flex-wrap: wrap; justify-content: flex-start; gap: 0 1rem; }
 .footer nav a, .footer p { color: var(--quiet); font-size: .875rem; }
+.footer .kit-credit { font-size: .8125rem; }
+
+.signup-page { display: flex; flex-direction: column; }
+.signup-main {
+  display: grid;
+  align-content: center;
+  flex: 1;
+  padding-block: clamp(2.5rem, 8vh, 6rem);
+}
+.signup-card {
+  max-width: 36rem;
+  padding: clamp(1.25rem, 5vw, 2.6rem);
+  margin-inline: auto;
+}
+.signup-card .brand { font-size: 1.05rem; }
+.signup-card h1 {
+  margin-block-start: 1rem;
+  font-size: clamp(2.15rem, 6vw, 3.6rem);
+  font-weight: 760;
+  line-height: 1.04;
+}
+.signup-card .hero-lead { font-size: 1rem; margin-block-start: .8rem; }
+.signup-card .waitlist { max-width: none; }
+.signup-footer { max-width: 36rem; }
+.signup-footer .footer-inner { justify-content: center; }
+.signup-footer nav { width: auto; justify-content: center; }
+.signup-privacy {
+  margin-block-start: 1rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--divider);
+}
+.signup-privacy:not(:target) { display: none; }
+.signup-privacy h2 { font-size: 1.15rem; }
+.signup-privacy p { margin-block-start: .85rem; }
 
 .confirmation { padding-block: clamp(2rem, 9vw, 5.5rem); }
 .confirmation .surface { max-width: 36rem; padding: clamp(1.2rem, 3.7vw, 2.5rem); }

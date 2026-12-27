@@ -81,27 +81,22 @@
                   data-options='{"settings":{"after_subscribe":{"action":"message","success_message":"Check your inbox for an email to confirm your spot on the SetSpeed waitlist.","redirect_url":""},"analytics":{"google":null,"fathom":null,"facebook":null,"segment":null,"pinterest":null,"sparkloop":null,"googletagmanager":null},"powered_by":{"show":true,"url":"https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic"},"recaptcha":{"enabled":false},"return_visitor":{"action":"show","custom_content":""}},"version":"5"}'
                   aria-label="SetSpeed launch waitlist" aria-describedby="waitlist-intro">
               <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert" aria-hidden="true"></ul>
-              <fieldset class="seva-fields formkit-fields" data-element="fields" data-stacked="false" disabled hidden>
+              <fieldset class="seva-fields formkit-fields" data-element="fields" data-stacked="false">
                 <legend class="sr-only">Launch email</legend>
                 <div class="formkit-field">
                   <label class="sr-only" for="waitlist-email">Email address</label>
                   <input class="formkit-input" id="waitlist-email" name="email_address" type="email"
                          autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false"
-                         aria-describedby="waitlist-consent" placeholder="Email address" required>
+                         placeholder="Email address" required>
                 </div>
-                <button class="formkit-submit" type="submit" data-element="submit">
+                <button class="formkit-submit" type="submit" data-element="submit" disabled>
                   <div class="formkit-spinner" aria-hidden="true"><div></div><div></div><div></div></div>
                   <span>Join the waitlist</span>
                 </button>
               </fieldset>
-              <p class="waitlist-consent" id="waitlist-consent">Confirm by email. Unsubscribe anytime.</p>
               <p class="waitlist-status" id="waitlist-status" role="status" tabindex="-1"></p>
-              <div class="formkit-powered-by-convertkit-container waitlist-branding">
-                <a href="https://set-speed.kit.com/13cad6f526" id="waitlist-fallback">Join the waitlist</a>
-                <a href="/privacy#website">Waitlist privacy</a>
-                <a href="https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic"
-                   class="formkit-powered-by-convertkit" data-element="powered-by" data-variant="dark" target="_blank" rel="nofollow noopener">Built with Kit</a>
-              </div>
+              <a class="waitlist-alternate" href="https://set-speed.kit.com/13cad6f526" id="waitlist-fallback" hidden>Use the alternate signup form</a>
+              <noscript><a class="waitlist-alternate" href="https://set-speed.kit.com/13cad6f526">Use the alternate signup form</a></noscript>
             </form>
           </div>
         </div>
@@ -151,6 +146,8 @@
       <nav aria-label="Footer navigation">
         <a href="/support">Support</a>
         <a href="/privacy">Privacy</a>
+        <a href="https://kit.com/features/forms?utm_campaign=poweredby&amp;utm_content=form&amp;utm_medium=referral&amp;utm_source=dynamic"
+           class="kit-credit" rel="nofollow">Built with Kit</a>
       </nav>
       <p>© 2026 Evan Collette</p>
     </div>
