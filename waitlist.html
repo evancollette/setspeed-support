@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-wobjnJ6rFug+DsegxWl863AoUtVfMxY0NM8tqvdB0PM='; script-src 'sha256-8zWaRHVu2zej9fVuPIIVMA3OVs2MsKatn8N5yH3aHBc=' https://f.convertkit.com/ckjs/ck.5.js; connect-src https://app.kit.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-zSqDBT4WSeQaCZMPudLlUYhaWPAqzpZ/t8Rdl9wlkW8='; script-src 'sha256-8zWaRHVu2zej9fVuPIIVMA3OVs2MsKatn8N5yH3aHBc=' https://f.convertkit.com/ckjs/ck.5.js; connect-src https://app.kit.com; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
@@ -160,12 +160,6 @@ a { color: inherit; text-underline-offset: .22em; }
 }
 .brand img { border-radius: 24%; }
 .masthead nav, .footer nav { display: flex; align-items: center; }
-.masthead nav {
-  padding: 3px;
-  border: 1px solid var(--edge);
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-}
 .masthead nav a, .footer nav a {
   display: inline-flex;
   align-items: center;
@@ -177,9 +171,7 @@ a { color: inherit; text-underline-offset: .22em; }
   text-decoration: none;
 }
 .masthead nav a { padding-inline: .9rem; border-radius: var(--radius-pill); }
-.masthead .nav-link { color: var(--quiet); }
 .masthead .nav-action { color: var(--blue-ink); background: var(--blue-inlay); gap: .42rem; }
-.masthead .nav-link:hover { color: var(--ink); background: var(--group); }
 .masthead .nav-action:hover, .footer a:hover { text-decoration: underline; }
 
 .hero { padding-block: clamp(2.25rem, 5vw, 4.5rem) clamp(2.5rem, 5vw, 4rem); }
@@ -282,10 +274,10 @@ a { color: inherit; text-underline-offset: .22em; }
 .footer { padding-block: 1rem max(1.55rem, env(safe-area-inset-bottom)); }
 .footer-inner { flex-wrap: wrap; border-block-start: 1px solid var(--divider); padding-block-start: 1rem; }
 .footer nav { flex-wrap: wrap; justify-content: flex-start; gap: 0 1rem; }
-.footer nav a, .footer p { color: var(--quiet); font-size: .875rem; }
+.footer nav a { color: var(--quiet); font-size: .875rem; }
 .footer .kit-credit { font-size: .8125rem; }
 
-.signup-page { display: flex; flex-direction: column; }
+.signup-page { display: flex; flex-direction: column; min-height: 100svh; }
 .signup-main {
   display: grid;
   align-content: center;
@@ -325,7 +317,15 @@ a { color: inherit; text-underline-offset: .22em; }
 
 @media (max-width: 35rem) {
   .masthead nav a { padding-inline: .65rem; }
-  .footer nav { width: 100%; }
+  .masthead-inner { min-height: 4.25rem; }
+  .hero { padding-block: 1.85rem 2rem; }
+  .hero-grid { gap: 1.65rem; }
+  .hero h1 { font-size: clamp(2.6rem, 9.4vw, 3.4rem); }
+  .waitlist { margin-block-start: 1.15rem; }
+  .waitlist fieldset { grid-template-columns: minmax(0, 1fr); }
+  .waitlist input, .waitlist button { min-height: 50px; }
+  .signup-main { align-content: start; flex: 0; padding-block: clamp(1.8rem, 7vh, 3.5rem) 1rem; }
+  .signup-card { width: 100%; }
 }
 @media (max-width: 22rem) {
   .masthead-inner { gap: .45rem; }
@@ -333,9 +333,6 @@ a { color: inherit; text-underline-offset: .22em; }
   .masthead .brand { font-size: 1.08rem; gap: .45rem; }
   .masthead .brand img { width: 29px; height: 29px; }
   .waitlist input, .waitlist button { padding-inline: .73rem; }
-  .waitlist button { font-size: .9rem; }
-  .waitlist fieldset { grid-template-columns: minmax(0, 1fr); }
-  .waitlist button { justify-self: start; }
 }
 @media (min-width: 48rem) {
   .hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
@@ -349,10 +346,10 @@ a { color: inherit; text-underline-offset: .22em; }
 <body class="signup-page">
   <main class="wrap signup-main" id="main">
     <section class="signup-card surface" aria-labelledby="signup-title">
-      <a class="brand" href="./waitlist.html" aria-label="SetSpeed waitlist">
+      <div class="brand">
         <img src="data:image/png;base64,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" width="34" height="34" alt="">
         <span>SetSpeed</span>
-      </a>
+      </div>
       <h1 id="signup-title">Get the launch email.</h1>
       <p id="waitlist-intro" class="hero-lead">SetSpeed brings your strength log, set replay and estimated bar speed to iPhone.</p>
       <div class="waitlist" id="waitlist">
@@ -394,7 +391,7 @@ a { color: inherit; text-underline-offset: .22em; }
 
       <section class="signup-privacy" id="signup-privacy" tabindex="-1">
         <h2>Waitlist privacy</h2>
-        <p>Evan Collette uses your email to confirm your signup and tell you when SetSpeed launches. Kit processes the signup and may store a browser identifier and confirmation marker. GitHub Pages hosts this page and may process connection details.</p>
+        <p>Evan Collette uses your email to confirm your signup and tell you when SetSpeed launches. Kit processes the signup and may store a browser identifier and signup marker. GitHub Pages hosts this page and may process connection details.</p>
         <p>Unsubscribe from any waitlist email. To request access or deletion, email <a href="mailto:support@setspeed.app">support@setspeed.app</a> from the address you used.</p>
         <p><a href="https://kit.com/privacy">Kit privacy policy</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy policy</a></p>
       </section>
