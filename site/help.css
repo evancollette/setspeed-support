@@ -142,6 +142,7 @@ footer { border-top: 1px solid var(--divider); padding-block: .9rem 1.5rem; }
 
 .brand[href] { color: var(--ink); text-decoration: none; }
 .guide section:first-of-type { margin-top: 2rem; }
+.guide .intro, .guide section p { color: var(--quiet); }
 .guide-cta {
   margin-block-start: 1rem;
   padding: .6rem 1.05rem;
@@ -151,3 +152,10 @@ footer { border-top: 1px solid var(--divider); padding-block: .9rem 1.5rem; }
   text-decoration: none;
 }
 .guide-cta:hover { background: #ffc34a; }
+
+@media (max-width: 35rem) {
+  .guide h1 { font-size: clamp(2.2rem, 9vw, 2.8rem); text-wrap: pretty; }
+  .guide section { padding-block-start: 1.15rem; border-block-start: 1px solid var(--divider); }
+  .guide section + section { margin-block-start: 1.6rem; }
+  .guide section h2 { margin-block-end: .6rem; }
+}
