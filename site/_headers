@@ -1,0 +1,15 @@
+/*
+  Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self' https://f.convertkit.com/ckjs/ck.5.js; connect-src https://app.kit.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Referrer-Policy: no-referrer
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/assets/*
+  Cache-Control: public, max-age=3600
+
+/confirmed
+  Cache-Control: no-store
+
+https://setspeed.pages.dev/*
+  X-Robots-Tag: noindex

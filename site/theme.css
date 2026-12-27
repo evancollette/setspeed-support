@@ -1,0 +1,59 @@
+/* SetSpeed iPhone surface, text and action roles. See design/tokens.json and
+   design/canopy-system.json. Blue inlays follow the app's selected controls. */
+:root {
+  color-scheme: light dark;
+  --brand-gold: #ffaf00;
+  --on-gold: #09090b;
+  --canvas: #f4f3ee;
+  --surface: #fff;
+  --group: #eceae2;
+  --ink: #0c0e12;
+  --quiet: #606570;
+  --outline: #656a75;
+  --divider: rgb(15 17 20 / .12);
+  --edge: rgb(15 17 20 / .08);
+  --accent: #624300;
+  --blue-ink: #164a70;
+  --blue-inlay: #dceaf3;
+  --error-ink: #9f1239;
+  --aura: #e5ece8;
+  --radius-card: 22px;
+  --radius-pill: 999px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #06080c;
+    --surface: #12151b;
+    --group: #1b1f27;
+    --ink: #fff;
+    --quiet: #a1a9b7;
+    --outline: #828b9c;
+    --divider: rgb(255 255 255 / .13);
+    --edge: rgb(255 255 255 / .10);
+    --accent: #ffaf00;
+    --blue-ink: #b9e2fa;
+    --blue-inlay: #243847;
+    --error-ink: #fda4af;
+    --aura: #111b20;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --quiet: #262b35;
+    --outline: #464c57;
+    --divider: #656a75;
+    --edge: #656a75;
+  }
+}
+
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) {
+  :root {
+    --quiet: #d5dbe6;
+    --outline: #bdc6d6;
+    --divider: #7d8798;
+    --edge: #7d8798;
+  }
+}
